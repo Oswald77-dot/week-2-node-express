@@ -2,8 +2,6 @@
 
 require("dotenv").config(); // Load env vars from .env file
 
-const express = require("express");
-const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => res.send("Welcome to User API!"));
