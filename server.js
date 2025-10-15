@@ -1,22 +1,33 @@
-// Scenario: Build a mini registration/login API.
+require('dotenv').config();
 
-require("dotenv").config(); // Load env vars from .env file
+const express = require('express');
+const app = express();
+const port = process.env.PORT;
 
 app.use(express.json());
 
-app.get("/", (req, res) => res.send("Welcome to User API!"));
+app.use((req, res, next) => {
+  // Logs every request
+  console.log(`${req.method} ${req.url} - ${new Date()}`);
+  next();
+});
 
-app.post("/register", (req, res) => {
+app.get("/", (req, res) => {
+  res.send("My Week 2 API!!");
+})
+
+app.post("/user", (req, res) => {
     const { name, email } = req.body;
     if (!name || !email) return res.status(400).json({ error: "Missing fields" });
-    // Simulate DB save
-    res.status(201).json({ message: `Registered: ${name} (${email})` });
+    res.status(201).json({ message: `Hello, ${name}`});
 });
 
-app.get("/user/:id", (req, res) => {
-    res.json({ id: req.params.id, name: "Sample User" });
+app.get('/user/:id', (req, res) => {
+  const id = req.params.id;
+  console.log(id);
+  res.send(`User ${id} profile`);
 });
 
-// Dynamic port: Falls back to 3000 if PORT env var not set
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`API live on port ${PORT}`));
+app.listen(port, () => {
+  console.log(`App listening on port ${port}`)
+})
